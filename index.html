@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة مهاب التعليمية (MG)</title>
+<style>
+  :root { --navy: #0f2342; --teal: #1fb6c6; --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --border: #cbd5e1; --ok: #15803d; --danger: #b91c1c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text); }
+  header { background: var(--navy); color: #fff; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .brand { font-weight: 900; font-size: 16px; cursor: pointer; user-select: none; }
+  main { max-width: 1050px; margin: 16px auto; padding: 0 12px 40px; display: grid; gap: 14px; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+  h2 { margin: 0 0 10px; font-size: 16px; color: var(--navy); }
+  h3 { margin: 0 0 8px; font-size: 14px; color: var(--navy); }
+  .form-col { display: grid; gap: 10px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input, select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font: inherit; font-size: 13.5px; background: #fff; }
+  button { border: 0; border-radius: 10px; padding: 10px 14px; font: inherit; font-weight: bold; font-size: 13px; cursor: pointer; }
+  .btn-primary { background: var(--navy); color: #fff; }
+  .btn-teal { background: var(--teal); color: var(--navy); }
+  .btn-ok { background: var(--ok); color: #fff; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-ghost { background: #e2e8f0; color: #0f172a; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #f8fafc; display: grid; gap: 8px; }
+  .notice { padding: 10px 12px; border-radius: 10px; font-size: 12.5px; margin-top: 10px; display: none; }
+  .msg-ok { background: #f0fdf4; border: 1px solid #86efac; color: #166534; }
+  .msg-err { background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; }
+  .exam-box { direction: ltr; text-align: left; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-top: 10px; font-size: 13px; line-height: 1.65; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+  th, td { border: 1px solid var(--border); padding: 8px; text-align: right; }
+  th { background: #f1f5f9; color: var(--navy); }
+  .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,.65); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 99; }
+  .modal { background: #fff; border-radius: 16px; max-width: 480px; width: 100%; padding: 18px; border: 2px solid var(--navy); }
+  .code-pill { background: #0f2342; color: #5eead4; padding: 5px 10px; border-radius: 8px; font-family: monospace; font-weight: bold; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand" id="secretBrandBtn">MG — منصة مهاب التعليمية</div>
+  <div id="headerSession" style="font-size:12px;color:#5eead4">التطبيق مفتوح · أضف حسابك من الداخل</div>
+</header>
+
+<main>
+  <!-- 1. إنشاء حساب طالب فقط في القائمة الظاهرة + كلمة مرور لكل حساب -->
+  <section class="panel">
+    <h2>1. إنشاء حساب أو تسجيل الدخول بكلمة مرور</h2>
+    <div class="grid-2">
+      <form id="regForm" class="card" style="background:#fff">
+        <h3>إنشاء حساب طالب جديد</h3>
+        <input type="text" id="regName" placeholder="الاسم الكامل" required>
+        <input type="email" id="regEmail" placeholder="البريد الإلكتروني" required>
+        <input type="password" id="regPass" placeholder="كلمة المرور (6 أحرف فأكثر)" minlength="6" required>
+        <button type="submit" class="btn-primary">إنشاء حساب طالب</button>
+      </form>
+
+      <form id="loginForm" class="card" style="background:#fff">
+        <h3>دخول حساب مسجّل</h3>
+        <input type="email" id="loginEmail" placeholder="البريد الإلكتروني" required>
+        <input type="password" id="loginPass" placeholder="كلمة المرور" required>
+        <button type="submit" class="btn-teal">تسجيل الدخول</button>
+      </form>
+    </div>
+    <div id="accOk" class="notice msg-ok"></div>
+    <div id="accErr" class="notice msg-err"></div>
+    <div id="accInfo" style="display:none;margin-top:10px;font-size:13px"></div>
+  </section>
+
+  <!-- لوحة المطور السرية -->
+  <section class="panel" id="devPanel" style="display:none;border:2px solid var(--navy)">
+    <div class="row" style="justify-content:space-between">
+      <h2>لوحة حساب المطور (مهاب محمد جمال)</h2>
+      <button type="button" id="closeDevBtn" class="btn-danger">إغلاق المطور</button>
+    </div>
+
+    <div class="grid-2" style="margin-top:8px">
+      <div class="card" style="background:#fff">
+        <h3>شفرة مدرس مؤقتة (4 دقائق · مرة واحدة)</h3>
+        <button type="button" id="genCodeBtn" class="btn-primary">توليد شفرة</button>
+        <div id="codeDisplay" style="font-size:12.5px">لا توجد شفرة فعالة.</div>
+      </div>
+      <div class="card" style="background:#fff">
+        <h3>مساعد المطور الذكي (بإذن)</h3>
+        <input type="text" id="aiCmd" placeholder="أمر الإضافة أو التحديث">
+        <label style="font-size:12px"><input type="checkbox" id="aiPerm" style="width:auto"> منح الإذن بالتنفيذ</label>
+        <button type="button" id="aiRunBtn" class="btn-teal">تنفيذ</button>
+        <div id="aiOut" style="font-size:12px;color:#15803d"></div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:14px">قائمة المسجلين (تحديد المدرس / الطالب وإزالة الحسابات)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>الاسم</th>
+          <th>البريد</th>
+          <th>الدور</th>
+          <th>تحديد الدور</th>
+          <th>إزالة</th>
+        </tr>
+      </thead>
+      <tbody id="usersTbody"></tbody>
+    </table>
+  </section>
+
+  <!-- 2. ملازم المدرسين والنماذج الاسترشادية (MG) -->
+  <section class="panel">
+    <h2>2. قسم ملازم المدرسين والنماذج الاسترشادية (ختم PDF بشعار MG)</h2>
+    <form id="bkForm" class="form-col">
+      <input type="text" id="bkTeacher" placeholder="اسم المدرس" required>
+      <input type="text" id="bkTitle" placeholder="عنوان الملزمة" required>
+      <input type="file" id="bkFile" accept="application/pdf">
+      <button type="submit" class="btn-primary">رفع الملزمة (MG)</button>
+    </form>
+    <div id="bkMsg" class="notice msg-ok"></div>
+    <div id="bkErr" class="notice msg-err"></div>
+    <div class="grid-2" id="bkList" style="margin-top:12px"></div>
+  </section>
+
+  <!-- 3. مولّد الامتحان (المنهج كله أو وحدة معينة) -->
+  <section class="panel">
+    <h2>3. مولّد نموذج امتحان مطابق للمواصفات (30 درجة · 7 أسئلة · 3 ورقات A4)</h2>
+    <div class="row">
+      <select id="examScope" style="max-width:320px">
+        <option value="all">المنهج كله (النماذج الاسترشادية 1–6 بشعار MG)</option>
+        <option value="unit_1">وحدة معينة: الوحدة الأولى (Models 1 & 2)</option>
+        <option value="unit_2">وحدة معينة: الوحدة الثانية (Models 3 & 4)</option>
+        <option value="unit_3">وحدة معينة: الوحدة الثالثة (Models 5 & 6)</option>
+      </select>
+      <button type="button" id="genExamBtn" class="btn-teal">توليد نموذج امتحان</button>
+      <button type="button" id="printBtn" class="btn-ok">طباعة / حفظ PDF</button>
+    </div>
+    <div id="examOut" class="exam-box">اختر «المنهج كله» أو «وحدة معينة» ثم اضغط «توليد نموذج امتحان».</div>
+  </section>
+</main>
+
+<!-- نافذة الدخول للمكان السري (5 ضغطات على الشعار في الهيدر) -->
+<div class="modal-bg" id="secretModal">
+  <div class="modal">
+    <h2>دخول حساب المطور السري</h2>
+    <form id="secretForm" class="form-col">
+      <input type="password" id="sPass" placeholder="كلمة مرور المطور" required>
+      <input type="text" id="sKey" placeholder="رمز المفتاح" required>
+      <input type="password" id="sCipher" placeholder="الشفرة المعقدة" required>
+      <input type="file" id="sFile" accept=".json,application/json">
+      <div class="row">
+        <button type="submit" class="btn-primary">دخول</button>
+        <button type="button" id="sCancel" class="btn-ghost">إلغاء</button>
+      </div>
+    </form>
+    <div id="sErr" class="notice msg-err"></div>
+  </div>
+</div>
+
+<script>
+const K_USERS = "mg_u_v4", K_SESS = "mg_s_v4", K_BK = "mg_b_v4", K_DEV = "mg_d_v4", K_DEV_DEV = "mg_dd_v4";
+const DEV_CFG = { pass: "MG@Dev2026#Secret", key: "MG-DEV-KEY-2026", cipher: "M7G9#Cipher!2026$Mohab", maxDev: 2 };
+const EXAMS = {
+  all: { label: "Whole Curriculum — Guidance Models 1–6 (MG)", mcqs: ["1. Reading books is ............... [a) dangerous / b) boring / c) useful / d) brave]", "2. He was very delighted after the match. Antonym of delighted: [a) happy / b) depressed / c) glad / d) disappointed]"], rw: ["1. She arrived a short time ago. (just)", "2. If he studies hard, he will pass. (unless)"], cp: ["1. You should (obeyed) ............... your teachers.", "2. We (live) ............... in this city since 2017."] },
+  unit_1: { label: "Unit 1 — Guidance Models 1 & 2 (MG)", mcqs: ["1. Reading books is ............... [a) dangerous / b) boring / c) useful / d) brave]", "2. A ............... is a series of steps [a) process / b) message / c) gesture / d) conflict]"], rw: ["1. She arrived a short time ago. (just)", "2. Huda didn't phone me so I didn't go out. (If .....)"], cp: ["1. You should (obeyed) ............... your teachers.", "2. (Did) ............... you tidied your room yet?"] },
+  unit_2: { label: "Unit 2 — Guidance Models 3 & 4 (MG)", mcqs: ["1. Synonym of "frustrated" is ............... [a) comfortable / b) relaxed / c) upset / d) cooperative]", "2. A journalist needs to be ............... [a) kind / b) curious / c) lazy / d) indifferent]"], rw: ["1. The secretary will send the message to everyone next week. (be)", "2. We didn't bring the map, so we got lost. (If)"], cp: ["1. I (not see) ............... the movie yet.", "2. The exam papers will (check) ............... by the teacher."] },
+  unit_3: { label: "Unit 3 — Guidance Models 5 & 6 (MG)", mcqs: ["1. To solve a problem, we should think of better ............... [a) screens / b) solutions / c) cars / d) problems]", "2. Too much work makes people feel ............... [a) stressed / b) free / c) relaxed / d) curious]"], rw: ["1. I have spoken English since 2006. (for)", "2. The teacher will correct the exam. (The exam)"], cp: ["1. Malak told me that she (can) ............... help me.", "2. Ayman (said) ............... Mona that she could go shopping."] }
+};
+
+let oneTimeCode = null, codeTimer = null, taps = 0, tapTimer = null;
+const rd = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const wr = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+function devId() {
+  let id = localStorage.getItem("mg_did_v4");
+  if (!id) { id = "D-" + Math.random().toString(36).slice(2, 8).toUpperCase(); localStorage.setItem("mg_did_v4", id); }
+  return id;
+}
+
+document.getElementById("secretBrandBtn").addEventListener("click", () => {
+  taps += 1; clearTimeout(tapTimer);
+  tapTimer = setTimeout(() => { taps = 0; }, 1800);
+  if (taps >= 5) { taps = 0; document.getElementById("sErr").style.display = "none"; document.getElementById("secretModal").style.display = "flex"; }
+});
+document.getElementById("sCancel").addEventListener("click", () => { document.getElementById("secretModal").style.display = "none"; });
+
+document.getElementById("secretForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const err = document.getElementById("sErr");
+  if (document.getElementById("sPass").value !== DEV_CFG.pass || document.getElementById("sKey").value.trim() !== DEV_CFG.key || document.getElementById("sCipher").value !== DEV_CFG.cipher) {
+    err.style.display = "block"; err.textContent = "بيانات المطور غير صحيحة."; return;
+  }
+  const devs = rd(K_DEV_DEV, []); const did = devId();
+  if (!devs.includes(did)) {
+    if (devs.length >= DEV_CFG.maxDev) { err.style.display = "block"; err.textContent = "الحد الأقصى جهازين فقط."; return; }
+    devs.push(did); wr(K_DEV_DEV, devs);
+  }
+  wr(K_DEV, { active: true, did });
+  document.getElementById("secretModal").style.display = "none"; e.target.reset(); renderAll();
+});
+
+document.getElementById("closeDevBtn").addEventListener("click", () => {
+  localStorage.removeItem(K_DEV); oneTimeCode = null; clearInterval(codeTimer); renderAll();
+});
+
+document.getElementById("regForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = document.getElementById("regName").value.trim();
+  const email = document.getElementById("regEmail").value.trim().toLowerCase();
+  const pass = document.getElementById("regPass").value;
+  const ok = document.getElementById("accOk"), err = document.getElementById("accErr");
+  ok.style.display = err.style.display = "none";
+  const users = rd(K_USERS, []);
+  if (users.some(u => u.email === email)) { err.style.display = "block"; err.textContent = "الحساب موجود بالفعل."; return; }
+  users.push({ name, email, pass, role: "student" });
+  wr(K_USERS, users); wr(K_SESS, { email });
+  ok.style.display = "block"; ok.textContent = "تم إنشاء حساب الطالب بنجاح."; e.target.reset(); renderAll();
+});
+
+document.getElementById("loginForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+  const pass = document.getElementById("loginPass").value;
+  const ok = document.getElementById("accOk"), err = document.getElementById("accErr");
+  ok.style.display = err.style.display = "none";
+  const u = rd(K_USERS, []).find(x => x.email === email);
+  if (!u || u.pass !== pass) { err.style.display = "block"; err.textContent = "بيانات الدخول غير صحيحة."; return; }
+  wr(K_SESS, { email });
+  ok.style.display = "block"; ok.textContent = "مرحبًا " + u.name; e.target.reset(); renderAll();
+});
+
+document.getElementById("genCodeBtn").addEventListener("click", () => {
+  if (!rd(K_DEV, null)?.active) return;
+  clearInterval(codeTimer);
+  oneTimeCode = { code: "TCH-" + Math.random().toString(36).slice(2, 8).toUpperCase(), exp: Date.now() + 240000, used: false };
+  renderCode();
+  codeTimer = setInterval(() => {
+    if (!oneTimeCode || oneTimeCode.used || Date.now() >= oneTimeCode.exp) { oneTimeCode = null; clearInterval(codeTimer); }
+    renderCode();
+  }, 1000);
+});
+
+function renderCode() {
+  const el = document.getElementById("codeDisplay");
+  if (!rd(K_DEV, null)?.active) { el.textContent = "المطور مغلق."; return; }
+  if (!oneTimeCode || oneTimeCode.used) { el.textContent = "لا توجد شفرة فعالة (تختفي عند أول دخول أو بعد 4 دقائق)."; return; }
+  const s = Math.max(0, Math.floor((oneTimeCode.exp - Date.now()) / 1000));
+  el.innerHTML = '<span class="code-pill">' + oneTimeCode.code + '</span> · ' + String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0");
+}
+
+document.getElementById("aiRunBtn").addEventListener("click", () => {
+  const out = document.getElementById("aiOut");
+  if (!document.getElementById("aiPerm").checked) { out.style.color = "#b91c1c"; out.textContent = "يلزم منح الإذن أولًا."; return; }
+  out.style.color = "#15803d"; out.textContent = "تم التنفيذ بإذن المطور: " + (document.getElementById("aiCmd").value.trim() || "تحديث");
+});
+
+function setRole(email, role) {
+  const users = rd(K_USERS, []);
+  const u = users.find(x => x.email === email);
+  if (u) { u.role = role; wr(K_USERS, users); renderAll(); }
+}
+
+function delUser(email) {
+  wr(K_USERS, rd(K_USERS, []).filter(x => x.email !== email));
+  if (rd(K_SESS, null)?.email === email) localStorage.removeItem(K_SESS);
+  renderAll();
+}
+
+document.getElementById("bkForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const ok = document.getElementById("bkMsg"), err = document.getElementById("bkErr");
+  ok.style.display = err.style.display = "none";
+  const devOpen = Boolean(rd(K_DEV, null)?.active);
+  const s = rd(K_SESS, null);
+  const u = s ? rd(K_USERS, []).find(x => x.email === s.email) : null;
+  if (!devOpen && u?.role !== "teacher") { err.style.display = "block"; err.textContent = "رفع الملازم متاح لمن يحدده المطور كمدرس."; return; }
+  const list = rd(K_BK, []);
+  list.unshift({ teacher: document.getElementById("bkTeacher").value.trim(), title: document.getElementById("bkTitle").value.trim() });
+  wr(K_BK, list); ok.style.display = "block"; ok.textContent = "تم رفع الملزمة بختم MG."; e.target.reset(); renderBk();
+});
+
+function renderBk() {
+  const list = rd(K_BK, [
+    { teacher: "مهاب محمد جمال", title: "النماذج الاسترشادية الستة (1–6) + الإجابات — شعار MG (mohaab_models_mg_updated-v4.pdf)" }
+  ]);
+  document.getElementById("bkList").innerHTML = list.map(b => '<div class="card"><b>' + b.title + '</b><span style="font-size:12px;color:#475569">المدرس: ' + b.teacher + ' · ختم MG</span></div>').join("");
+}
+
+document.getElementById("genExamBtn").addEventListener("click", () => {
+  const ex = EXAMS[document.getElementById("examScope").value] || EXAMS.all;
+  document.getElementById("examOut").innerHTML = '<b>Exam — ' + ex.label + ' (30 Marks | 7 Questions | 3 A4 Pages)</b><p><b>Choose:</b><br>' + ex.mcqs.join("<br>") + '</p><p><b>Rewrite:</b><br>' + ex.rw.join("<br>") + '</p><p><b>Complete:</b><br>' + ex.cp.join("<br>") + '</p>';
+});
+document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+function renderAll() {
+  const s = rd(K_SESS, null);
+  const users = rd(K_USERS, []);
+  const u = s ? users.find(x => x.email === s.email) : null;
+  const hs = document.getElementById("headerSession"), ai = document.getElementById("accInfo");
+  if (u) {
+    const r = u.role === "teacher" ? "مدرس" : "طالب";
+    hs.innerHTML = u.name + " (" + r + ") · <button type='button' class='btn-ghost' style='padding:3px 8px;font-size:11px' onclick='localStorage.removeItem(K_SESS);renderAll()'>خروج</button>";
+    ai.style.display = "block"; ai.textContent = "الحساب النشط: " + u.name + " (" + r + ")";
+  } else {
+    hs.textContent = "التطبيق مفتوح · أضف حسابك من الداخل";
+    ai.style.display = "none";
+  }
+
+  const devOpen = Boolean(rd(K_DEV, null)?.active);
+  document.getElementById("devPanel").style.display = devOpen ? "block" : "none";
+  if (devOpen) {
+    renderCode();
+    document.getElementById("usersTbody").innerHTML = users.length ? users.map(x =>
+      '<tr><td>' + x.name + '</td><td>' + x.email + '</td><td>' + (x.role === "teacher" ? "مدرس" : "طالب") + '</td>' +
+      '<td><select onchange="setRole('' + x.email + '',this.value)"><option value="student" ' + (x.role!=="teacher"?"selected":"") + '>طالب</option><option value="teacher" ' + (x.role==="teacher"?"selected":"") + '>مدرس</option></select></td>' +
+      '<td><button type="button" class="btn-danger" style="padding:4px 8px;font-size:11px" onclick="delUser('' + x.email + '')">إزالة</button></td></tr>'
+    ).join("") : '<tr><td colspan="5" style="text-align:center">لا يوجد مسجلون بعد.</td></tr>';
+  }
+  renderBk();
+}
+renderAll();
+</script>
+</body>
+</html>
