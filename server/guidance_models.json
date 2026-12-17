@@ -1,0 +1,669 @@
+[
+  {
+    "modelId": "GM1",
+    "unitKey": "unit_1",
+    "unitLabel": "الوحدة الأولى (Guidance Model 1)",
+    "title": "Guidance Model 1 — منصة مهاب التعليمية (MG)",
+    "brand": "منصة مهاب التعليمية (MG)",
+    "sourcePdf": "mohaab_models_mg_updated-v4.pdf",
+    "mcqs": [
+      {
+        "id": "gm1_m1",
+        "unit": "unit_1",
+        "question": "Reading books is ............... because it helps you gain knowledge and understand different cultures.",
+        "options": [
+          "a) dangerous",
+          "b) boring",
+          "c) useful",
+          "d) brave"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "gm1_m2",
+        "unit": "unit_1",
+        "question": "A ............... is a series of steps or actions taken to achieve something.",
+        "options": [
+          "a) process",
+          "b) message",
+          "c) gesture",
+          "d) conflict"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "gm1_m3",
+        "unit": "unit_1",
+        "question": "To turn the adjective \"careful\" into an adverb, we add the suffix ............... .",
+        "options": [
+          "a) -ly",
+          "b) -ing",
+          "c) -ion",
+          "d) -ness"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "gm1_m4",
+        "unit": "unit_1",
+        "question": "The synonym of \"kind\" is ............... .",
+        "options": [
+          "a) cruel",
+          "b) unkind",
+          "c) bad",
+          "d) friendly"
+        ],
+        "answer": 3
+      },
+      {
+        "id": "gm1_m5",
+        "unit": "unit_1",
+        "question": "We add the prefix ............... to give the opposite of \"patient\".",
+        "options": [
+          "a) in-",
+          "b) il-",
+          "c) im-",
+          "d) un-"
+        ],
+        "answer": 2
+      }
+    ],
+    "rewrites": [
+      {
+        "id": "gm1_r1",
+        "unit": "unit_1",
+        "question": "She arrived a short time ago. (just)",
+        "modelAnswer": "She has just arrived."
+      },
+      {
+        "id": "gm1_r2",
+        "unit": "unit_1",
+        "question": "Salma was late so her mother was angry. (If)",
+        "modelAnswer": "If Salma hadn't been late, her mother wouldn't have been angry."
+      },
+      {
+        "id": "gm1_r3",
+        "unit": "unit_1",
+        "question": "Randa will finish the answers soon. (The answers)",
+        "modelAnswer": "The answers will be finished soon by Randa."
+      }
+    ],
+    "completes": [
+      {
+        "id": "gm1_c1",
+        "unit": "unit_1",
+        "question": "You should (obeyed) ............... your teachers.",
+        "modelAnswer": "obey"
+      },
+      {
+        "id": "gm1_c2",
+        "unit": "unit_1",
+        "question": "Never (comes) ............... late for school.",
+        "modelAnswer": "come"
+      },
+      {
+        "id": "gm1_c3",
+        "unit": "unit_1",
+        "question": "Adham (Say) ............... it was an interesting story.",
+        "modelAnswer": "said"
+      }
+    ],
+    "paragraphTopic": "The importance of sports"
+  },
+  {
+    "modelId": "GM2",
+    "unitKey": "unit_1",
+    "unitLabel": "Guidance Model 2",
+    "title": "Guidance Model 2 — منصة مهاب التعليمية (MG)",
+    "brand": "منصة مهاب التعليمية (MG)",
+    "sourcePdf": "mohaab_models_mg_updated-v4.pdf",
+    "mcqs": [
+      {
+        "id": "gm2_m1",
+        "unit": "unit_1",
+        "question": "He was very delighted after the match. The antonym of \"delighted\" is ............... .",
+        "options": [
+          "a) happy",
+          "b) depressed",
+          "c) glad",
+          "d) disappointed"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "gm2_m2",
+        "unit": "unit_1",
+        "question": "We add the suffix ............... to make an adjective from interest.",
+        "options": [
+          "a) -ed",
+          "b) -al",
+          "c) -er",
+          "d) -ment"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "gm2_m3",
+        "unit": "unit_1",
+        "question": "She felt ............... when she passed the exam.",
+        "options": [
+          "a) happy",
+          "b) curious",
+          "c) weak",
+          "d) tired"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "gm2_m4",
+        "unit": "unit_1",
+        "question": "Hassan decided to ............... responsibility for his family.",
+        "options": [
+          "a) make",
+          "b) do",
+          "c) take",
+          "d) write"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "gm2_m5",
+        "unit": "unit_1",
+        "question": "............... means bravery to do something new or scary.",
+        "options": [
+          "a) Ambition",
+          "b) Courage",
+          "c) Symbol",
+          "d) Honesty"
+        ],
+        "answer": 1
+      }
+    ],
+    "rewrites": [
+      {
+        "id": "gm2_r1",
+        "unit": "unit_1",
+        "question": "Huda didn't phone me so I didn't go out. (If .....)",
+        "modelAnswer": "If Huda had phoned me, I would have gone out."
+      },
+      {
+        "id": "gm2_r2",
+        "unit": "unit_1",
+        "question": "We will watch the match next Friday. (The match ......)",
+        "modelAnswer": "The match will be watched next Friday."
+      },
+      {
+        "id": "gm2_r3",
+        "unit": "unit_1",
+        "question": "Omar said, \"I played football yesterday.\" (Omar said that...)",
+        "modelAnswer": "Omar said that he had played football the day before."
+      }
+    ],
+    "completes": [
+      {
+        "id": "gm2_c1",
+        "unit": "unit_1",
+        "question": "(Did) ............... you tidied your room yet?",
+        "modelAnswer": "Have"
+      },
+      {
+        "id": "gm2_c2",
+        "unit": "unit_1",
+        "question": "You (mustn't) ............... follow safety rules.",
+        "modelAnswer": "must"
+      },
+      {
+        "id": "gm2_c3",
+        "unit": "unit_1",
+        "question": "Adham, (listened) ............... to me carefully.",
+        "modelAnswer": "listen"
+      }
+    ],
+    "paragraphTopic": "How do you spend your time every day?"
+  },
+  {
+    "modelId": "GM3",
+    "unitKey": "unit_2",
+    "unitLabel": "Guidance Model 3",
+    "title": "Guidance Model 3 — منصة مهاب التعليمية (MG)",
+    "brand": "منصة مهاب التعليمية (MG)",
+    "sourcePdf": "mohaab_models_mg_updated-v4.pdf",
+    "mcqs": [
+      {
+        "id": "gm3_m1",
+        "unit": "unit_2",
+        "question": "Because of life stress, everyone seems frustrated. The synonym of \"frustrated\" is ............... .",
+        "options": [
+          "a) comfortable",
+          "b) relaxed",
+          "c) upset",
+          "d) cooperative"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "gm3_m2",
+        "unit": "unit_2",
+        "question": "We add the prefix ............... to give the opposite of \"abled\".",
+        "options": [
+          "a) im-",
+          "b) in-",
+          "c) ir-",
+          "d) dis-"
+        ],
+        "answer": 3
+      },
+      {
+        "id": "gm3_m3",
+        "unit": "unit_2",
+        "question": "Modern ............... improves our daily lives greatly.",
+        "options": [
+          "a) emotion",
+          "b) technology",
+          "c) invitations",
+          "d) reactions"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "gm3_m4",
+        "unit": "unit_2",
+        "question": "These beliefs ............... my character and help me know what's right.",
+        "options": [
+          "a) share",
+          "b) shape",
+          "c) chop",
+          "d) throw"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "gm3_m5",
+        "unit": "unit_2",
+        "question": "The ability to understand and share someone else's feelings is defined as ............... .",
+        "options": [
+          "a) safety",
+          "b) curiosity",
+          "c) empathy",
+          "d) imagination"
+        ],
+        "answer": 2
+      }
+    ],
+    "rewrites": [
+      {
+        "id": "gm3_r1",
+        "unit": "unit_2",
+        "question": "The secretary will send the message to everyone next week. (be)",
+        "modelAnswer": "The message will be sent to everyone next week."
+      },
+      {
+        "id": "gm3_r2",
+        "unit": "unit_2",
+        "question": "It's necessary to respect your teachers. (must)",
+        "modelAnswer": "You must respect your teachers."
+      },
+      {
+        "id": "gm3_r3",
+        "unit": "unit_2",
+        "question": "Hani didn't ask me for help so I didn't help him. (If)",
+        "modelAnswer": "If Hani had asked me for help, I would have helped him."
+      }
+    ],
+    "completes": [
+      {
+        "id": "gm3_c1",
+        "unit": "unit_2",
+        "question": "I (not see) ............... the movie yet.",
+        "modelAnswer": "haven't seen"
+      },
+      {
+        "id": "gm3_c2",
+        "unit": "unit_2",
+        "question": "We should (discussion) ............... our ideas before choosing the best one.",
+        "modelAnswer": "discuss"
+      },
+      {
+        "id": "gm3_c3",
+        "unit": "unit_2",
+        "question": "(Didn't) ............... explore ideas from only one person or point of view.",
+        "modelAnswer": "Don't"
+      }
+    ],
+    "paragraphTopic": "Your screen time habits and goals"
+  },
+  {
+    "modelId": "GM4",
+    "unitKey": "unit_2",
+    "unitLabel": "Madrasetna 2 Model 4",
+    "title": "Guidance Model 4 — منصة مهاب التعليمية (MG)",
+    "brand": "منصة مهاب التعليمية (MG)",
+    "sourcePdf": "mohaab_models_mg_updated-v4.pdf",
+    "mcqs": [
+      {
+        "id": "gm4_m1",
+        "unit": "unit_2",
+        "question": "A journalist needs to be ............... to look for new news.",
+        "options": [
+          "a) kind",
+          "b) curious",
+          "c) lazy",
+          "d) indifferent"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "gm4_m2",
+        "unit": "unit_2",
+        "question": "Many people think robots and ............... intelligence (AI) are the same.",
+        "options": [
+          "a) agriculture",
+          "b) global",
+          "c) natural",
+          "d) artificial"
+        ],
+        "answer": 3
+      },
+      {
+        "id": "gm4_m3",
+        "unit": "unit_2",
+        "question": "The synonym of \"kind\" is ............... .",
+        "options": [
+          "a) cruel",
+          "b) unkind",
+          "c) great",
+          "d) friendly"
+        ],
+        "answer": 3
+      },
+      {
+        "id": "gm4_m4",
+        "unit": "unit_2",
+        "question": "We add the ............... \"in-\" to the word \"appropriate\" to change it to the antonym.",
+        "options": [
+          "a) prefix",
+          "b) prep",
+          "c) adj",
+          "d) suffix"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "gm4_m5",
+        "unit": "unit_2",
+        "question": "............... means the problem in a story.",
+        "options": [
+          "a) Control",
+          "b) Confidence",
+          "c) Conflict",
+          "d) Conversation"
+        ],
+        "answer": 2
+      }
+    ],
+    "rewrites": [
+      {
+        "id": "gm4_r1",
+        "unit": "unit_2",
+        "question": "We didn't bring the map, so we got lost. (If)",
+        "modelAnswer": "If we had brought the map, we wouldn't have got lost."
+      },
+      {
+        "id": "gm4_r2",
+        "unit": "unit_2",
+        "question": "It's prohibited to lie about your identity online. (mustn't)",
+        "modelAnswer": "You mustn't lie about your identity online."
+      },
+      {
+        "id": "gm4_r3",
+        "unit": "unit_2",
+        "question": "Don't waste your time. (Never)",
+        "modelAnswer": "Never waste your time."
+      }
+    ],
+    "completes": [
+      {
+        "id": "gm4_c1",
+        "unit": "unit_2",
+        "question": "We (live) ............... in this city since 2017.",
+        "modelAnswer": "have lived"
+      },
+      {
+        "id": "gm4_c2",
+        "unit": "unit_2",
+        "question": "The exam papers will (check) ............... by the teacher.",
+        "modelAnswer": "be checked"
+      },
+      {
+        "id": "gm4_c3",
+        "unit": "unit_2",
+        "question": "Hana said that she (be) ............... studying science then.",
+        "modelAnswer": "was"
+      }
+    ],
+    "paragraphTopic": "Balancing Screen Time"
+  },
+  {
+    "modelId": "GM5",
+    "unitKey": "unit_3",
+    "unitLabel": "Madrasetna 2 Model 5",
+    "title": "Guidance Model 5 — منصة مهاب التعليمية (MG)",
+    "brand": "منصة مهاب التعليمية (MG)",
+    "sourcePdf": "mohaab_models_mg_updated-v4.pdf",
+    "mcqs": [
+      {
+        "id": "gm5_m1",
+        "unit": "unit_3",
+        "question": "To solve a problem, we should think of better ............... .",
+        "options": [
+          "a) screens",
+          "b) solutions",
+          "c) cars",
+          "d) problems"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "gm5_m2",
+        "unit": "unit_3",
+        "question": "We add the suffix ............... to make the adjective from \"understand\".",
+        "options": [
+          "a) -ing",
+          "b) -ed",
+          "c) -ful",
+          "d) -ness"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "gm5_m3",
+        "unit": "unit_3",
+        "question": "Teachers are always supportive and ............... when students need advice.",
+        "options": [
+          "a) rude",
+          "b) careless",
+          "c) helpful",
+          "d) selfish"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "gm5_m4",
+        "unit": "unit_3",
+        "question": "A good ............... inspires people to work together and achieve success.",
+        "options": [
+          "a) follower",
+          "b) leader",
+          "c) stranger",
+          "d) tourist"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "gm5_m5",
+        "unit": "unit_3",
+        "question": "Good food, exercise and sleep are important for healthy ............... of the body.",
+        "options": [
+          "a) growth",
+          "b) noise",
+          "c) mistake",
+          "d) damage"
+        ],
+        "answer": 0
+      }
+    ],
+    "rewrites": [
+      {
+        "id": "gm5_r1",
+        "unit": "unit_3",
+        "question": "I have spoken English since 2006. (for)",
+        "modelAnswer": "I have spoken English for 20 years."
+      },
+      {
+        "id": "gm5_r2",
+        "unit": "unit_3",
+        "question": "He arrived late so he didn't catch the train. (If)",
+        "modelAnswer": "If he hadn't arrived late, he would have caught the train."
+      },
+      {
+        "id": "gm5_r3",
+        "unit": "unit_3",
+        "question": "I advise you to sleep early. (should)",
+        "modelAnswer": "You should sleep early."
+      }
+    ],
+    "completes": [
+      {
+        "id": "gm5_c1",
+        "unit": "unit_3",
+        "question": "Malak told me that she (can) ............... help me with my homework.",
+        "modelAnswer": "could"
+      },
+      {
+        "id": "gm5_c2",
+        "unit": "unit_3",
+        "question": "He should (done) ............... his tasks.",
+        "modelAnswer": "do"
+      },
+      {
+        "id": "gm5_c3",
+        "unit": "unit_3",
+        "question": "The teacher has already (notice) ............... the improvement in your work.",
+        "modelAnswer": "noticed"
+      }
+    ],
+    "paragraphTopic": "A place you dream to visit"
+  },
+  {
+    "modelId": "GM6",
+    "unitKey": "unit_3",
+    "unitLabel": "Madrasetna 2 Model 6",
+    "title": "Guidance Model 6 — منصة مهاب التعليمية (MG)",
+    "brand": "منصة مهاب التعليمية (MG)",
+    "sourcePdf": "mohaab_models_mg_updated-v4.pdf",
+    "mcqs": [
+      {
+        "id": "gm6_m1",
+        "unit": "unit_3",
+        "question": "Too much work makes people feel ............... .",
+        "options": [
+          "a) stressed",
+          "b) free",
+          "c) relaxed",
+          "d) curious"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "gm6_m2",
+        "unit": "unit_3",
+        "question": "............... means to build a relationship again after distance.",
+        "options": [
+          "a) Silence",
+          "b) Reconnect",
+          "c) Distraction",
+          "d) Gesture"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "gm6_m3",
+        "unit": "unit_3",
+        "question": "We add the suffix ............... to get the adverb of kind.",
+        "options": [
+          "a) -er",
+          "b) -ing",
+          "c) -ly",
+          "d) -ness"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "gm6_m4",
+        "unit": "unit_3",
+        "question": "I ............... a plan to organize my time.",
+        "options": [
+          "a) did",
+          "b) looked",
+          "c) reached",
+          "d) made"
+        ],
+        "answer": 3
+      },
+      {
+        "id": "gm6_m5",
+        "unit": "unit_3",
+        "question": "\"We need a practical solution to solve the problem.\" The synonym of \"practical\" is ............... .",
+        "options": [
+          "a) effective",
+          "b) bad",
+          "c) crazy",
+          "d) sad"
+        ],
+        "answer": 0
+      }
+    ],
+    "rewrites": [
+      {
+        "id": "gm6_r1",
+        "unit": "unit_3",
+        "question": "The teacher will correct the exam. (The exam)",
+        "modelAnswer": "The exam will be corrected by the teacher."
+      },
+      {
+        "id": "gm6_r2",
+        "unit": "unit_3",
+        "question": "It isn't allowed to smoke in hospitals. (mustn't)",
+        "modelAnswer": "You mustn't smoke in hospitals."
+      },
+      {
+        "id": "gm6_r3",
+        "unit": "unit_3",
+        "question": "We have lived in Giza since 2020. (for)",
+        "modelAnswer": "We have lived in Giza for six years."
+      }
+    ],
+    "completes": [
+      {
+        "id": "gm6_c1",
+        "unit": "unit_3",
+        "question": "Ayman (said) ............... Mona that she could go shopping.",
+        "modelAnswer": "told"
+      },
+      {
+        "id": "gm6_c2",
+        "unit": "unit_3",
+        "question": "Don't (gave) ............... up easily.",
+        "modelAnswer": "give"
+      },
+      {
+        "id": "gm6_c3",
+        "unit": "unit_3",
+        "question": "If he had driven carefully, he would (avoid) ............... the accident.",
+        "modelAnswer": "have avoided"
+      }
+    ],
+    "paragraphTopic": "Screen time habits"
+  }
+        ]
+        
